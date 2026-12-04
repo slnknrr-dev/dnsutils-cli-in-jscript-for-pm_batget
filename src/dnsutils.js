@@ -15,6 +15,10 @@ function dot(n) { return /\.$/.test(n) ? n : n + "."; }
 
 // one query: { status, server, records: [{ sect, name, ttl, type, data }] , time }
 function query(name, type, server, timeout) {
+  var r1 = query1(name, type, server, timeout);
+  return r1.status == "TIMEOUT" ? query1(name, type, server, (timeout || 3) * 2) : r1;
+}
+function query1(name, type, server, timeout) {
   var t0 = new Date();
   var r = capture("\"%SystemRoot%\\System32\\nslookup.exe\" -debug -type=" + type + " -timeout=" + (timeout || 3) + " -retry=1 \"" + name + "\"" + (server ? " " + server : ""), "windows-1252");
   var lines = (r.out + "\n" + r.err).replace(/\r/g, "").split("\n"), res = { status: "NOERROR", server: "", records: [], time: new Date() - t0 }, sect = null, cur = null, i, m;
