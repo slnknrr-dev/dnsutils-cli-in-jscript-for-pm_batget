@@ -1,5 +1,5 @@
 // dnsutils: host, dig and hostname for Windows, in JScript, on jslib. DNS queries go through nslookup -debug.
-var PKG = "dnsutils", VERSION = "0.2.0";
+var PKG = "dnsutils", VERSION = "0.2.1";
 
 var TYPES = ["A", "AAAA", "MX", "NS", "CNAME", "TXT", "SOA", "PTR", "SRV", "CAA", "ANY"];
 function reverseName(ip) {

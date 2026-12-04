@@ -5,7 +5,7 @@ host, dig and hostname for Windows, in the formats of BIND and net-tools, writte
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.2.0 |
+| version | 0.2.1 |
 | category | net |
 | bin | `dig` `host` `hostname` |
 | src | `dnsutils.js` `dnsutils.wsf` |
