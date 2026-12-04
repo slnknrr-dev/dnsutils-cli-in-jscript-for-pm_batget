@@ -20,16 +20,15 @@ function query(name, type, server, timeout) {
 }
 function query1(name, type, server, timeout) {
   var t0 = new Date();
-  var r = capture("\"%SystemRoot%\\System32\\nslookup.exe\" -debug -type=" + type + " -timeout=" + (timeout || 3) + " -retry=1 \"" + name + "\"" + (server ? " " + server : ""), "windows-1252");
+  var r = capture("\"%SystemRoot%\\System32\\nslookup.exe\" -debug -type=" + type + " -timeout=" + (timeout || 3) + " -retry=1 \"" + (name == "." ? name : dot(name)) + "\"" + (server ? " " + server : ""), "windows-1252");
   var lines = (r.out + "\n" + r.err).replace(/\r/g, "").split("\n"), res = { status: "NOERROR", server: "", records: [], time: new Date() - t0 }, sect = null, cur = null, i, m;
   var seenAnswer = false;
   for (i = 0; i < lines.length; i++) {
     var l = lines[i];
     if ((m = /^Server:\s+(.*)$/.exec(l))) { if (!res.server) res.server = trim(m[1]); continue; }
     if ((m = /^Address:\s+(.*)$/.exec(l)) && !sect) { res.serverAddr = trim(m[1]).replace(/#53$/, ""); continue; }
-    if (/rcode = NXDOMAIN/.test(l)) res.status = "NXDOMAIN";
-    if (/rcode = SERVFAIL/.test(l)) res.status = "SERVFAIL";
-    if (/rcode = REFUSED/.test(l)) res.status = "REFUSED";
+    // the last answer counts: a name tried with a search suffix first may fail before the real one
+    if ((m = /rcode = ([A-Z]+)/.exec(l))) res.status = m[1] == "NOERROR" ? "NOERROR" : m[1];
     if (/timed[- ]out/i.test(l) && !seenAnswer) res.timeout = true;
     if (/^\s+(QUESTIONS|ANSWERS|AUTHORITY RECORDS|ADDITIONAL RECORDS):/.test(l)) {
       sect = /QUESTIONS/.test(l) ? null : /ANSWERS/.test(l) ? "ANSWER" : /AUTHORITY/.test(l) ? "AUTHORITY" : "ADDITIONAL";
