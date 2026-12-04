@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<package>
+<job id="dig"><script language="JScript" src="..\..\.balib\jslib\jslib.js"/><script language="JScript" src="dnsutils.js"/><script language="JScript">main("dig");</script></job>
+<job id="host"><script language="JScript" src="..\..\.balib\jslib\jslib.js"/><script language="JScript" src="dnsutils.js"/><script language="JScript">main("host");</script></job>
+<job id="hostname"><script language="JScript" src="..\..\.balib\jslib\jslib.js"/><script language="JScript" src="dnsutils.js"/><script language="JScript">main("hostname");</script></job>
+</package>

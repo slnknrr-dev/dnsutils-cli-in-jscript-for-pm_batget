@@ -5,10 +5,11 @@ host, dig and hostname for Windows, in the formats of BIND and net-tools, writte
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.1.0 |
+| version | 0.2.0 |
 | category | net |
 | bin | `dig` `host` `hostname` |
-| asset | `dig.bat` `host.bat` `hostname.bat` |
+| src | `dnsutils.js` `dnsutils.wsf` |
+| depends | `jslib` |
 | license | MIT |
 
 ```bat
@@ -22,7 +23,7 @@ hostname -f
 hostname -I
 ```
 
-All three commands are in `src/dnsutils.js`, on [jslib][]; CI packs each into one `.bat` file with [batpak][]. `host` and `dig` ask through `nslookup -debug`, which every Windows has, and print what it answers in the formats of BIND.
+All three commands are in `src/dnsutils.js`, on [jslib][]; batget installs the sources together with jslib; CI also packs each into one `.bat` file with [batpak][] for use without banix. `host` and `dig` ask through `nslookup -debug`, which every Windows has, and print what it answers in the formats of BIND.
 
 A package of [banix](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), a Unix-like userland for Windows written in batch.
 
