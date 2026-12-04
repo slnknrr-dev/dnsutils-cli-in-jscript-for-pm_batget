@@ -1,0 +1,14 @@
+ok hostname
+hostname -s: 0
+ok hostname -I
+ok dig +short
+ok dig answer
+ok dig -x
+ok host
+
+Host banix-no-such-host.invalid not found: 3(NXDOMAIN)
+host nx: 0
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN
+host: missing hostname
+Try 'host --help' for more information.
+rc 1
